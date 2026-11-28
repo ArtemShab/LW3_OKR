@@ -1,0 +1,30 @@
+@host = http://localhost:5207
+
+### Створити нову гру
+POST {{host}}/api/games
+Accept: application/json
+
+### Стан гри (підставте id з відповіді вище)
+GET {{host}}/api/games/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Зробити хід у клітинку 4 (центр)
+POST {{host}}/api/games/00000000-0000-0000-0000-000000000000/moves
+Content-Type: application/json
+
+{ "index": 4 }
+
+### Нова партія в межах тієї самої гри (рахунок зберігається)
+POST {{host}}/api/games/00000000-0000-0000-0000-000000000000/new-round
+Accept: application/json
+
+### Рахунок сесії
+GET {{host}}/api/score
+Accept: application/json
+
+### Скинути рахунок
+POST {{host}}/api/score/reset
+Accept: application/json
+
+### Видалити гру
+DELETE {{host}}/api/games/00000000-0000-0000-0000-000000000000
