@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Хрестики-нулики</title>
+    <meta name="description" content="Класична гра хрестики-нулики для двох гравців" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bea'/%3E%3Cpath d='M20 20l24 24M44 20L20 44' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <main class="app">
+        <header class="top">
+            <div class="top-title">
+                <p class="eyebrow">КЛАСИЧНА ГРА ДЛЯ ДВОХ</p>
+                <h1>Хрестики-нулики</h1>
+            </div>
+            <button type="button" id="resetScore" class="btn btn-ghost">Скинути рахунок</button>
+        </header>
+
+        <section class="scores" aria-label="Рахунок">
+            <article class="score-card" id="cardX">
+                <span class="score-label">Гравець X</span>
+                <strong class="score-value" id="scoreX">0</strong>
+            </article>
+            <article class="score-card" id="cardDraws">
+                <span class="score-label">Нічиї</span>
+                <strong class="score-value" id="scoreDraws">0</strong>
+            </article>
+            <article class="score-card" id="cardO">
+                <span class="score-label">Гравець O</span>
+                <strong class="score-value" id="scoreO">0</strong>
+            </article>
+        </section>
+
+        <div class="status-pill" id="status" data-turn="X" data-state="inProgress" role="status" aria-live="polite">
+            <span class="dot"></span>
+            <span id="statusText">Зараз ходить: X</span>
+        </div>
+
+        <section class="board" id="board" data-turn="X" aria-label="Ігрове поле"></section>
+
+        <p class="message" id="message" role="alert"></p>
+
+        <button type="button" id="newGame" class="btn btn-primary">Нова гра</button>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
