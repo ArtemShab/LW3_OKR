@@ -2,7 +2,8 @@
 
 Лабораторна робота №3 — **хрестики-нулики** з backend-ом.
 
-Solution містить один проєкт — `LW3_Tick_tac_toe.Backend` (ASP.NET Core Web API + веб-інтерфейс гри).
+Solution містить два проєкти — `LW3_Tick_tac_toe.Backend` (ASP.NET Core Web API + веб-інтерфейс гри)
+і `LW3_Tick_tac_toe.Tests` (юніт-тести на xUnit).
 
 ## Як запустити
 
@@ -88,6 +89,29 @@ LW3_Tick_tac_toe.Backend/
 | `404` | `game.notFound` | гру не знайдено |
 
 ## Тестування
+
+### Юніт-тести
+
+Проєкт `LW3_Tick_tac_toe.Tests` (xUnit) покриває логіку гри, сервіси та контролери — **49 тестів**.
+
+```powershell
+dotnet test
+```
+
+Що перевіряється:
+
+- `TicTacToeGameTests` — початковий стан, черговість ходів X/O, вихід за межі 0–8, зайнята клітинка, усі 8 виграшних ліній, нічия, ходи після завершення, скидання партії, незалежність DTO-знімка;
+- `GameServiceTests` — створення/пошук/видалення ігор, хід у невідомій грі, нарахування рахунку рівно один раз, скидання рахунку та партії;
+- `ScoreBoardTests` — підрахунок перемог X/O і нічиїх, скидання;
+- `GamesControllerTests` / `ScoreControllerTests` — HTTP-відповіді `201/200/204/400/404` та коди помилок `cell.taken`, `cell.outOfRange`, `game.finished`, `game.notFound`.
+
+### Frontend
+
+Frontend перевірено вручну/автоматично у браузері на `http://localhost:5207`:
+перемога X з підсвіткою лінії, нічия, блокування зайнятих клітинок,
+оновлення рахунку, «Нова гра» та «Скинути рахунок».
+
+### HTTP-запити
 
 Готові запити лежать у `LW3_Tick_tac_toe.Backend/LW3_Tick_tac_toe.Backend.http`
 (у Visual Studio — «Send request» над кожним блоком).
